@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>データ用語の物差し</title>
+<meta name="claude:search" content="データベース・統計・機械学習・可視化・情報理論のデータ用語を集め、意味だけでなく出典どうしの一致や食い違い、確かめた状態まで示す辞典のトップページの見本です。用語や自分なりの言い方で引ける検索窓、分野ごとに定義が分かれる項目の見本、六本の柱、答え合わせの四つの使い方が並びます。用語集・グロッサリー・データ辞典の一種です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Noto+Serif+JP:wght@600&family=Noto+Sans+JP:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e6ecee);--sub:light-dark(#5a6168,#9fb0b4);--teal:light-dark(#0b5d63,#5fb8bf);--tint:light-dark(#e8f2f2,#13262a);--rule:light-dark(#d9dde1,#26363a);--warn:light-dark(#8a5a00,#e0b45c);--warnbg:light-dark(#fbf3e2,#2a2312);--card:light-dark(#fafbfb,#111c1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Inter","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text","Noto Serif JP",serif;font-weight:600;line-height:1.15;margin:0}
+a{color:var(--teal)}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+.note{font-size:13px;color:var(--sub)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-bottom:1px solid var(--rule)}
+.top .w{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:14px;flex-wrap:wrap}
+.brand{font-family:"Libre Caslon Text","Noto Serif JP",serif;font-size:19px;font-weight:600}
+.top nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+.top nav a{text-decoration:none;color:var(--sub)}
+.top nav a:hover{color:var(--teal)}
+</style>
+<header class="top"><div class="w">
+ <div class="brand">データ用語の物差し</div>
+ <nav><a href="#search">引く</a><a href="#pillars">六本の柱</a><a href="#check">答え合わせ</a><a href="#status">状態の見方</a><a href="#about">この辞典について</a></nav>
+</div></header>
+
+<style>
+.hero{padding:36px 0 28px}
+.hero h1{font-size:clamp(32px,5vw,50px)}
+.hero .lead{font-size:17px;color:var(--sub);margin:10px 0 0;max-width:46em}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;margin-top:26px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.sbox{display:flex;gap:8px}
+.sbox input{flex:1;font-size:17px;padding:12px 14px;border:1.5px solid var(--teal);border-radius:10px;background:var(--bg);color:var(--ink);min-height:48px}
+.modes{display:flex;gap:8px;margin:10px 0 0;flex-wrap:wrap}
+.modes button{font:inherit;font-size:14px;padding:8px 14px;min-height:40px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:999px;cursor:pointer}
+.modes button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+#res{margin:14px 0 0;border-top:1px solid var(--rule)}
+#res .r{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--rule);cursor:pointer}
+#res .r:hover{background:var(--tint)}
+#res .r b{font-weight:700}
+#res .r small{display:block;color:var(--sub);font-size:13px}
+#res .r .own{color:var(--teal);font-size:14px}
+#res .empty{padding:14px 0;color:var(--sub)}
+@media(max-width:560px){#res .r{grid-template-columns:minmax(0,1fr)}}
+.figs{border-top:3px solid var(--teal)}
+.figs div{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule)}
+.figs span{color:var(--sub);font-size:14px}
+.figs b{font-family:"Libre Caslon Text",serif;font-size:30px;font-weight:400}
+.figs b.zero{color:var(--warn)}
+</style>
+<section class="hero w" id="search">
+ <h1>データ用語の物差し</h1>
+ <p class="lead">確かめた定義と答え合わせの辞典。用語の意味だけでなく、出典どうしで一致しているか、分かれているか、いつ誰が確かめたかまで並べます。</p>
+ <div class="grid">
+  <div>
+   <div class="sbox"><input id="q" type="search" placeholder="用語・英語名・自分なりの言い方で引く（例：近所を引く）" aria-label="用語を検索"></div>
+   <div class="modes" role="group" aria-label="検索の対象">
+    <button class="on" data-m="all">すべて</button><button data-m="t">用語・英語名</button><button data-m="o">自分なりの言い方</button><button data-m="m">意味の中</button>
+   </div>
+   <div id="res"></div>
+   <p class="note">見本です。種の用語集 131 語のうち 39 語を入れています。意味の欄は Claude が書いた短い説明で、どの語もまだ出典との照合をしていません。</p>
+  </div>
+  <aside class="figs" aria-label="収録の状況">
+   <div><span>収録した語</span><b id="fN"></b></div>
+   <div><span>出典と照合済み</span><b class="zero">0</b></div>
+   <div><span>分野で定義が分かれる語</span><b id="fSplit">1</b></div>
+   <div><span>自分なりの言い方が付いた語</span><b id="fOwn"></b></div>
+   <div><span>柱</span><b>6</b></div>
+   <p class="note">数字は見本のデータから数えています。「照合済み 0」は、まだ一語も確かめていないという意味です。</p>
+  </aside>
+ </div>
+</section>
+
+<style>
+.sample{background:var(--tint);padding:34px 0}
+.sample h2{font-size:clamp(24px,3.4vw,32px)}
+.sample .lead2{color:var(--sub);margin:6px 0 18px;max-width:52em}
+.entry{background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:22px}
+.entry .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;border-bottom:1px solid var(--rule);padding-bottom:12px}
+.entry .head h3{font-size:30px}
+.entry .head .en{font-family:"Inter";color:var(--sub)}
+.badge{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;font-weight:700}
+.b-split{background:var(--warnbg);color:var(--warn)}
+.b-none{background:var(--rule);color:var(--ink)}
+.b-ok{background:var(--teal);color:#fff}
+.defs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+@media(max-width:760px){.defs{grid-template-columns:minmax(0,1fr)}}
+.def{border-left:3px solid var(--teal);padding:2px 0 2px 12px}
+.def h4{margin:0;font-size:14px;color:var(--teal)}
+.def p{margin:4px 0 6px}
+.def .src{font-size:13px;color:var(--sub)}
+.rows{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:8px 16px;font-size:15px;border-top:1px solid var(--rule);padding-top:12px}
+.rows dt{color:var(--sub)}.rows dd{margin:0}
+</style>
+<section class="sample">
+ <div class="w">
+  <h2>一つの言葉に、正しい意味が三つある</h2>
+  <p class="lead2">定義は計算の答えと違い、一つに決まらないことがあります。この辞典は正しいか誤りかの二択にせず、どの分野の定義に照らして正しいかで記録します。</p>
+  <article class="entry">
+   <div class="head"><h3>バイアス</h3><span class="en">bias</span><span class="badge b-split">分野で定義が分かれる</span><span class="badge b-none">出典との照合：まだ</span></div>
+   <div class="defs">
+    <div class="def"><h4>統計</h4><p>推定した値が、本当の値から系統的にずれていること。</p><div class="src">出典：未照合（統計の教科書・規格で確かめる予定）</div></div>
+    <div class="def"><h4>機械学習</h4><p>モデルの式に足す調整用の値（切片）。または、学習の仕方による系統的な誤り。</p><div class="src">出典：未照合（同じ分野の中でも二つの使い方がある）</div></div>
+    <div class="def"><h4>日常の言葉</h4><p>偏った見方や、先入観。</p><div class="src">出典：未照合（国語辞典で確かめる予定）</div></div>
+   </div>
+   <dl class="rows">
+    <dt>柱</dt><dd>統計・データサイエンス／機械学習・生成AI</dd>
+    <dt>取り違えの例</dt><dd>「モデルのバイアスを 0 にする」は、機械学習では「切片を 0 にする」とも「偏りをなくす」とも読める</dd>
+    <dt>自分なりの言い方</dt><dd>（まだ無し）</dd>
+    <dt>確かめた日・人</dt><dd>まだ確かめていません</dd>
+   </dl>
+  </article>
+  <p class="note">見本の項目です。三つの意味は Claude が書いた短い説明で、出典はまだ付いていません。</p>
+ </div>
+</section>
+
+<style>
+.sec{padding:36px 0 8px}
+.sec h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:6px}
+.sec .lead2{color:var(--sub);margin:0 0 16px;max-width:52em}
+.pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--rule)}
+@media(max-width:760px){.pills{grid-template-columns:minmax(0,1fr)}}
+.pill{padding:16px 16px 16px 0;border-bottom:1px solid var(--rule);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;text-align:left;font:inherit;color:inherit}
+.pill:hover h3{color:var(--teal)}
+.pill h3{font-size:19px}
+.pill p{margin:4px 0 0;color:var(--sub);font-size:14px}
+.pill .n{font-family:"Libre Caslon Text",serif;font-size:22px;color:var(--teal);float:right;margin-right:12px}
+</style>
+<section class="sec w" id="pillars">
+ <h2>六本の柱</h2>
+ <p class="lead2">柱を押すと、上の検索欄でその柱の語だけが並びます。</p>
+ <div class="pills" id="pills"></div>
+</section>
+
+<style>
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border-top:3px solid var(--teal);padding-top:16px}
+@media(max-width:900px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.four{grid-template-columns:minmax(0,1fr)}}
+.four h3{font-size:18px}
+.four .k{font-family:"Libre Caslon Text",serif;color:var(--teal);font-size:28px;line-height:1}
+.four p{margin:6px 0 0;font-size:15px}
+</style>
+<section class="sec w" id="check">
+ <h2>答え合わせは四通り</h2>
+ <p class="lead2">意味を説明するだけの用語集と違うのは、ここです。</p>
+ <div class="four">
+  <div><div class="k">1</div><h3>定義の答え合わせ</h3><p>規格・公式文書・教科書など複数の出典の定義を並べ、一致か食い違いかを記録します。</p></div>
+  <div><div class="k">2</div><h3>AI の理解の答え合わせ</h3><p>AI 各社に同じ語の意味を聞き、確かめた定義と比べます。どの AI がどの分野で取り違えやすいかが分かります。</p></div>
+  <div><div class="k">3</div><h3>使い方の答え合わせ</h3><p>記事や AI の答えで、語が正しい意味で使われているかを確かめます。例：相関を因果と取り違えた文。</p></div>
+  <div><div class="k">4</div><h3>自分なりの言い方の答え合わせ</h3><p>「近所を引く」が本当に「近傍探索」と同じ意味かを確かめます。言い換えから用語に辿り着けます。</p></div>
+ </div>
+</section>
+
+<style>
+.st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:760px){.st{grid-template-columns:minmax(0,1fr)}}
+.st ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.st li{display:flex;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule)}
+.st li .badge{flex:none}
+</style>
+<section class="sec w" id="status">
+ <h2>状態の見方</h2>
+ <div class="st">
+  <ul>
+   <li><span class="badge b-ok">照合済み</span><span>二つ以上の出典で意味を確かめ、日付と出典を記録した語</span></li>
+   <li><span class="badge b-split">分野で定義が分かれる</span><span>分野ごとに正しい意味が違う語。分野別に並べます</span></li>
+   <li><span class="badge b-split">出典が食い違う</span><span>同じ分野の出典どうしで説明が合わない語。どこが違うかを記録します</span></li>
+   <li><span class="badge b-none">出典との照合：まだ</span><span>説明はあるが、まだ確かめていない語</span></li>
+  </ul>
+  <div>
+   <h3 style="font-size:19px">書かないこと</h3>
+   <p>規格・公式文書・本の定義の文章は写しません。意味はこの辞典の言葉で短く書き直し、出典へのリンクとページ番号を付けます。</p>
+   <h3 style="font-size:19px;margin-top:14px">増やし方</h3>
+   <p>まず器を作り、種の語から少しずつ増やします。製品・分野ごとの語はボットが候補を集め、確かめたものだけを載せます。</p>
+  </div>
+ </div>
+</section>
+
+<style>
+.foot{margin-top:40px;border-top:1px solid var(--rule);padding:22px 0 40px}
+.foot p{margin:0 0 6px;max-width:60em}
+</style>
+<footer class="foot w" id="about">
+ <p><b>この辞典について</b>　データベース・統計・機械学習・可視化・情報理論と、その上の概念を扱う用語の辞典です。一つ一つの語に、確かめた状態と出典を付けていきます。</p>
+ <p class="note">トップページの見本（2026-12-20）。収録語・数字・見本の項目は見本のデータで、出典との照合はまだ行っていません。</p>
+</footer>
+
+<script>
+{
+const D=[{"t":"インデックス（索引）","m":"速く探すための目次","o":"住所の付け方","p":"データベース","e":"index"},{"t":"内容アドレス方式","m":"中身から作った符号を住所にする保存","o":"同じものは同じ場所に入る核","p":"データベース","e":"content-addressable storage"},{"t":"ハッシュ","m":"中身から計算する短い符号","o":"中身から作る住所","p":"データベース","e":"hash"},{"t":"ベクトルデータベース","m":"意味を数値の点で持ち、近い点を引く","o":"情報を入れて取り出す核","p":"データベース","e":"vector database"},{"t":"トランザクション","m":"全部成功か全部取り消しの一連の処理","o":"","p":"データベース","e":"transaction"},{"t":"メタデータ","m":"データについてのデータ","o":"","p":"データベース","e":"metadata"},{"t":"正規化","m":"重複をなくすよう表を分ける設計","o":"","p":"データベース","e":"normalization"},{"t":"ポアソン過程","m":"出来事がばらばらに一定の割合で起きる","o":"放射線の検出","p":"統計・データサイエンス","e":"Poisson process"},{"t":"指数分布","m":"次の出来事までの待ち時間の分布","o":"検出の間隔","p":"統計・データサイエンス","e":"exponential distribution"},{"t":"ランダム性の検定","m":"偏りや規則がないかを調べる","o":"偏りがないか確かめる","p":"統計・データサイエンス","e":"randomness test"},{"t":"クラスタリング","m":"似たものをグループに分ける","o":"似たものをまとめる","p":"統計・データサイエンス","e":"clustering"},{"t":"次元削減","m":"多くの軸を少ない軸にまとめる","o":"少ない枚数で全体を見渡す","p":"統計・データサイエンス","e":"dimensionality reduction"},{"t":"基底","m":"全体を組み立てられる最小の組","o":"死角のない最少の窓の組","p":"統計・データサイエンス","e":"basis"},{"t":"十分統計量","m":"元の情報を失わない要約","o":"情報を失わない窓","p":"統計・データサイエンス","e":"sufficient statistic"},{"t":"正解付きデータ","m":"答えが確かめられているデータ","o":"物差し","p":"統計・データサイエンス","e":"ground truth"},{"t":"較正","m":"道具の狂いを正解に合わせて直す","o":"篩を篩う","p":"統計・データサイエンス","e":"calibration"},{"t":"偽陰性","m":"有るのに無いと判定する誤り","o":"良い窓を落とす","p":"統計・データサイエンス","e":"false negative"},{"t":"埋め込み","m":"意味の近さが分かる数値の点にする","o":"","p":"機械学習・生成AI","e":"embedding"},{"t":"近傍探索","m":"近い点を探す","o":"近所を引く","p":"機械学習・生成AI","e":"nearest neighbor search"},{"t":"次元の呪い","m":"次元が高いと距離の差が縮む","o":"近所がぼやける","p":"機械学習・生成AI","e":"curse of dimensionality"},{"t":"評価指標","m":"良し悪しを測る数値の決め方","o":"篩の目","p":"機械学習・生成AI","e":"evaluation metric"},{"t":"メタ評価","m":"評価指標そのものを評価する","o":"篩を篩う","p":"機械学習・生成AI","e":"meta-evaluation"},{"t":"進化的アルゴリズム","m":"生成と選択を繰り返して良くする","o":"育てる","p":"機械学習・生成AI","e":"evolutionary algorithm"},{"t":"ビュー","m":"同じデータの一つの見せ方","o":"窓・読み直し","p":"可視化","e":"view"},{"t":"射影","m":"高い次元を低い次元に影として落とす","o":"影を落とす","p":"可視化","e":"projection"},{"t":"ヒルベルト曲線","m":"空間を一筆書きで埋める曲線","o":"4次元を1本の線に折りたたむ","p":"可視化","e":"Hilbert curve"},{"t":"HEALPix","m":"球面を同じ面積の区画に分ける","o":"球の住所","p":"可視化","e":"HEALPix"},{"t":"ジェネレーティブアート","m":"規則や乱数で描かせる作品","o":"","p":"可視化","e":"generative art"},{"t":"エントロピー","m":"平均の予想しにくさ。圧縮の限界を決める","o":"","p":"情報理論・乱数","e":"entropy"},{"t":"データ処理不等式","m":"加工しても情報は増えない","o":"窓は無限でも情報は増えない","p":"情報理論・乱数","e":"data processing inequality"},{"t":"シード","m":"疑似乱数の最初の数","o":"種","p":"情報理論・乱数","e":"seed"},{"t":"エントロピー源","m":"本物の偶然の元","o":"核（偶然の元）","p":"情報理論・乱数","e":"entropy source"},{"t":"LFSR","m":"ビットをずらしXORで次を作る仕組み","o":"","p":"情報理論・乱数","e":"linear feedback shift register"},{"t":"状態復元","m":"出力から内部状態を逆算する","o":"中を逆算する","p":"情報理論・乱数","e":"state recovery"},{"t":"DIKWピラミッド","m":"データ→情報→知識→知恵の4段","o":"","p":"上位の概念","e":"DIKW pyramid"},{"t":"関手","m":"構造を保ったまま別の世界へ写す対応","o":"窓（データ→図）","p":"上位の概念","e":"functor"},{"t":"オントロジー","m":"概念とその関係の体系","o":"","p":"上位の概念","e":"ontology"},{"t":"先行例調査","m":"既に同じものがないか調べる","o":"","p":"上位の概念","e":"prior art search"},{"t":"バイアス","e":"bias","m":"分野によって意味が分かれる語（見本の項目を参照）","o":"","p":"統計・データサイエンス"}];
+const P=[["データベース","保存・索引・検索・取り出し"],["統計・データサイエンス","検定・分布・まとめ方・較正"],["機械学習・生成AI","埋め込み・近傍探索・評価"],["可視化","ビュー・射影・図の種類"],["情報理論・乱数","エントロピー・圧縮の限界・乱数"],["上位の概念","データ→情報→知識→知恵、メタ"]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let mode='all',pil=null;
+$('fN').textContent=D.length;$('fOwn').textContent=D.filter(x=>x.o).length;
+$('pills').innerHTML=P.map(([n,d])=>'<button class="pill" data-p="'+esc(n)+'"><span class="n">'+D.filter(x=>x.p===n).length+'</span><h3>'+esc(n)+'</h3><p>'+esc(d)+'</p></button>').join('');
+function hit(x,q){if(!q)return true;q=q.toLowerCase();const f={t:(x.t+' '+x.e),o:x.o,m:x.m}[mode];return(f!==undefined?f:(x.t+' '+x.e+' '+x.o+' '+x.m)).toLowerCase().includes(q)}
+function draw(){
+ const q=$('q').value.trim();
+ const L=D.filter(x=>(!pil||x.p===pil)&&hit(x,q));
+ const head=pil?'<div class="empty">柱「'+esc(pil)+'」の語 '+L.length+' 件　<a href="#" id="clr">柱を外す</a></div>':'';
+ $('res').innerHTML=head+(L.length?L.slice(0,q||pil?60:8).map(x=>'<div class="r" tabindex="0"><div><b>'+esc(x.t)+'</b><small>'+esc(x.e)+'</small></div><div>'+esc(x.m)+(x.o?'<div class="own">自分なりの言い方：'+esc(x.o)+'</div>':'')+'<small>'+esc(x.p)+'・出典との照合：まだ</small></div></div>').join(''):'<div class="empty">見本の語には見つかりませんでした。</div>')+(!q&&!pil?'<div class="empty">ほか '+(D.length-8)+' 語。言葉を入れるか、下の柱を押してください。</div>':'');
+ const c=$('clr');if(c)c.onclick=e=>{e.preventDefault();pil=null;draw()};
+}
+$('q').addEventListener('input',draw);
+document.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('.modes button').forEach(x=>x.classList.toggle('on',x===b));draw()});
+document.querySelectorAll('.pill').forEach(b=>b.onclick=()=>{pil=b.dataset.p;$('q').value='';draw();$('search').scrollIntoView({behavior:'smooth'})});
+draw();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

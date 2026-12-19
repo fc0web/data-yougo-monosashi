@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>データ用語の物差し</title>
+<meta name="description" content="確かめた定義と答え合わせの辞典。データベース・統計・機械学習・可視化・情報理論と上位の概念の 131 語を集め、意味だけでなく出典どうしの一致や食い違い、照合の状態まで並べます。">
+<meta name="claude:search" content="データベース・統計・機械学習・可視化・情報理論のデータ用語を集め、意味だけでなく出典どうしの一致や食い違い、確かめた状態まで示す辞典。用語や自分なりの言い方で引ける検索、分野ごとに定義が分かれる項目、六本の柱、答え合わせの四つの使い方。用語集・グロッサリー・データ辞典の一種。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Noto+Serif+JP:wght@600&family=Noto+Sans+JP:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="alternate" type="application/json" href="terms.json" title="terms.json">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e6ecee);--sub:light-dark(#5a6168,#9fb0b4);--teal:light-dark(#0b5d63,#5fb8bf);--tint:light-dark(#e8f2f2,#13262a);--rule:light-dark(#d9dde1,#26363a);--warn:light-dark(#8a5a00,#e0b45c);--warnbg:light-dark(#fbf3e2,#2a2312);--card:light-dark(#fafbfb,#111c1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Inter","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text","Noto Serif JP",serif;font-weight:600;line-height:1.15;margin:0}
+a{color:var(--teal)}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+.note{font-size:13px;color:var(--sub)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{border-bottom:1px solid var(--rule)}
+.top .w{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:14px;flex-wrap:wrap}
+.brand{font-family:"Libre Caslon Text","Noto Serif JP",serif;font-size:19px;font-weight:600}
+.top nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+.top nav a{text-decoration:none;color:var(--sub)}
+.top nav a:hover{color:var(--teal)}
+.hero{padding:36px 0 28px}
+.hero h1{font-size:clamp(32px,5vw,50px)}
+.hero .lead{font-size:17px;color:var(--sub);margin:10px 0 0;max-width:46em}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;margin-top:26px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.sbox{display:flex;gap:8px}
+.sbox input{flex:1;font-size:17px;padding:12px 14px;border:1.5px solid var(--teal);border-radius:10px;background:var(--bg);color:var(--ink);min-height:48px}
+.modes{display:flex;gap:8px;margin:10px 0 0;flex-wrap:wrap}
+.modes button{font:inherit;font-size:14px;padding:8px 14px;min-height:40px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:999px;cursor:pointer}
+.modes button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+#res{margin:14px 0 0;border-top:1px solid var(--rule)}
+#res .r{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--rule);cursor:pointer}
+#res .r:hover{background:var(--tint)}
+#res .r b{font-weight:700}
+#res .r small{display:block;color:var(--sub);font-size:13px}
+#res .r .own{color:var(--teal);font-size:14px}
+#res .empty{padding:14px 0;color:var(--sub)}
+#res .r.open{background:var(--tint)}
+#res .det{grid-column:1/-1;margin-top:10px;padding:14px;background:var(--bg);border:1px solid var(--rule);border-radius:10px}
+#res .det .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:10px}
+#res .det .head h3{font-size:24px}
+#res .det .head .en{font-family:"Inter";color:var(--sub)}
+#res .det .defs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:10px}
+@media(max-width:760px){#res .det .defs{grid-template-columns:minmax(0,1fr)}}
+#res .det .def{border-left:3px solid var(--teal);padding:2px 0 2px 12px}
+#res .det .def h4{margin:0;font-size:14px;color:var(--teal)}
+#res .det .def p{margin:4px 0 6px}
+#res .det .def .src{font-size:13px;color:var(--sub)}
+#res .det dl{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:8px 16px;font-size:15px;border-top:1px solid var(--rule);padding-top:12px;margin:0}
+#res .det dt{color:var(--sub)}#res .det dd{margin:0}
+@media(max-width:560px){#res .r{grid-template-columns:minmax(0,1fr)}#res .det dl{grid-template-columns:minmax(0,1fr)}#res .det dt{margin-top:6px}}
+.figs{border-top:3px solid var(--teal)}
+.figs div{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule)}
+.figs span{color:var(--sub);font-size:14px}
+.figs b{font-family:"Libre Caslon Text",serif;font-size:30px;font-weight:400}
+.figs b.zero{color:var(--warn)}
+.badge{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;font-weight:700}
+.b-split{background:var(--warnbg);color:var(--warn)}
+.b-none{background:var(--rule);color:var(--ink)}
+.b-ok{background:var(--teal);color:#fff}
+.sec{padding:36px 0 8px}
+.sec h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:6px}
+.sec .lead2{color:var(--sub);margin:0 0 16px;max-width:52em}
+.pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--rule)}
+@media(max-width:760px){.pills{grid-template-columns:minmax(0,1fr)}}
+.pill{padding:16px 16px 16px 0;border-bottom:1px solid var(--rule);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;text-align:left;font:inherit;color:inherit}
+.pill:hover h3{color:var(--teal)}
+.pill h3{font-size:19px}
+.pill p{margin:4px 0 0;color:var(--sub);font-size:14px}
+.pill .n{font-family:"Libre Caslon Text",serif;font-size:22px;color:var(--teal);float:right;margin-right:12px}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border-top:3px solid var(--teal);padding-top:16px}
+@media(max-width:900px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.four{grid-template-columns:minmax(0,1fr)}}
+.four h3{font-size:18px}
+.four .k{font-family:"Libre Caslon Text",serif;color:var(--teal);font-size:28px;line-height:1}
+.four p{margin:6px 0 0;font-size:15px}
+.st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:760px){.st{grid-template-columns:minmax(0,1fr)}}
+.st ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.st li{display:flex;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule)}
+.st li .badge{flex:none}
+.foot{margin-top:40px;border-top:1px solid var(--rule);padding:22px 0 40px}
+.foot p{margin:0 0 6px;max-width:60em}
+.foot .links{margin-top:10px;font-size:14px}
+.foot .links a{margin-right:14px}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="w">
+ <div class="brand">データ用語の物差し</div>
+ <nav><a href="#search">引く</a><a href="#pillars">六本の柱</a><a href="#check">答え合わせ</a><a href="#status">状態の見方</a><a href="#about">この辞典について</a></nav>
+</div></header>
+
+<section class="hero w" id="search">
+ <h1>データ用語の物差し</h1>
+ <p class="lead">確かめた定義と答え合わせの辞典。用語の意味だけでなく、出典どうしで一致しているか、分かれているか、いつ誰が確かめたかまで並べます。</p>
+ <div class="grid">
+  <div>
+   <div class="sbox"><input id="q" type="search" placeholder="用語・英語名・自分なりの言い方で引く（例：近所を引く）" aria-label="用語を検索"></div>
+   <div class="modes" role="group" aria-label="検索の対象">
+    <button class="on" data-m="all">すべて</button><button data-m="t">用語・英語名</button><button data-m="o">自分なりの言い方</button><button data-m="m">意味の中</button>
+   </div>
+   <div id="res" aria-live="polite"></div>
+   <p class="note">種の用語集 <span id="nSeed">131</span> 語を収録。どの語もまだ出典との照合をしていません。検索結果の項目を押すと、同じ画面で詳しい情報が開きます。</p>
+  </div>
+  <aside class="figs" aria-label="収録の状況">
+   <div><span>収録した語</span><b id="fN">—</b></div>
+   <div><span>出典と照合済み</span><b class="zero" id="fOk">0</b></div>
+   <div><span>分野で定義が分かれる語</span><b id="fSplit">—</b></div>
+   <div><span>自分なりの言い方が付いた語</span><b id="fOwn">—</b></div>
+   <div><span>柱</span><b>6</b></div>
+   <p class="note">数字は <a href="terms.json">terms.json</a> から数えています。「照合済み 0」は、まだ一語も出典との照合をしていないという意味です。</p>
+  </aside>
+ </div>
+</section>
+
+<section class="sec w" id="pillars">
+ <h2>六本の柱</h2>
+ <p class="lead2">柱を押すと、上の検索欄でその柱の語だけが並びます。</p>
+ <div class="pills" id="pills"></div>
+</section>
+
+<section class="sec w" id="check">
+ <h2>答え合わせは四通り</h2>
+ <p class="lead2">意味を説明するだけの用語集と違うのは、ここです。</p>
+ <div class="four">
+  <div><div class="k">1</div><h3>定義の答え合わせ</h3><p>規格・公式文書・教科書など複数の出典の定義を並べ、一致か食い違いかを記録します。</p></div>
+  <div><div class="k">2</div><h3>AI の理解の答え合わせ</h3><p>AI 各社に同じ語の意味を聞き、確かめた定義と比べます。どの AI がどの分野で取り違えやすいかが分かります。</p></div>
+  <div><div class="k">3</div><h3>使い方の答え合わせ</h3><p>記事や AI の答えで、語が正しい意味で使われているかを確かめます。例：相関を因果と取り違えた文。</p></div>
+  <div><div class="k">4</div><h3>自分なりの言い方の答え合わせ</h3><p>「近所を引く」が本当に「近傍探索」と同じ意味かを確かめます。言い換えから用語に辿り着けます。</p></div>
+ </div>
+</section>
+
+<section class="sec w" id="status">
+ <h2>状態の見方</h2>
+ <div class="st">
+  <ul>
+   <li><span class="badge b-ok">照合済み</span><span>二つ以上の出典で意味を確かめ、日付と出典を記録した語</span></li>
+   <li><span class="badge b-split">分野で定義が分かれる</span><span>分野ごとに正しい意味が違う語。分野別に並べます</span></li>
+   <li><span class="badge b-split">出典が食い違う</span><span>同じ分野の出典どうしで説明が合わない語。どこが違うかを記録します</span></li>
+   <li><span class="badge b-none">出典との照合：まだ</span><span>説明はあるが、まだ確かめていない語</span></li>
+  </ul>
+  <div>
+   <h3 style="font-size:19px">書かないこと</h3>
+   <p>規格・公式文書・本の定義の文章は写しません。意味はこの辞典の言葉で短く書き直し、出典へのリンクとページ番号を付けます。</p>
+   <h3 style="font-size:19px;margin-top:14px">増やし方</h3>
+   <p>まず器を作り、種の語から少しずつ増やします。製品・分野ごとの語はボットが候補を集め、確かめたものだけを載せます。</p>
+  </div>
+ </div>
+</section>
+
+<footer class="foot w" id="about">
+ <p><b>この辞典について</b>　データベース・統計・機械学習・可視化・情報理論と、その上の概念を扱う用語の辞典です。一つ一つの語に、確かめた状態と出典を付けていきます。</p>
+ <p class="note">更新：2026-12-20（JST）。収録語の意味は種の CSV の文のままで、出典との照合はまだ行っていません。</p>
+ <p class="links"><a href="terms.json">terms.json</a><a href="llms.txt">llms.txt</a></p>
+</footer>
+
+<script>
+(() => {
+ const P = [
+  ["データベース","保存・索引・検索・取り出し"],
+  ["統計・データサイエンス","検定・分布・まとめ方・較正"],
+  ["機械学習・生成AI","埋め込み・近傍探索・評価"],
+  ["可視化","ビュー・射影・図の種類"],
+  ["情報理論・乱数","エントロピー・圧縮の限界・乱数"],
+  ["上位の概念","データ→情報→知識→知恵、メタ"],
+ ];
+ const $ = id => document.getElementById(id);
+ const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ let MODE = 'all', PIL = null, OPEN = null, DATA = [];
+
+ function hit(x, q){
+  if(!q) return true;
+  q = q.toLowerCase();
+  const fields = {
+   t: (x.term + ' ' + x.english),
+   o: x.own_phrasing,
+   m: x.meaning,
+  };
+  const f = fields[MODE];
+  const hay = (f !== undefined ? f : (x.term + ' ' + x.english + ' ' + (x.own_phrasing||'') + ' ' + x.meaning));
+  return (hay || '').toLowerCase().includes(q);
+ }
+
+ function badgeFor(x){
+  if(x.cross_source_state === '分野で分かれる') return '<span class="badge b-split">分野で定義が分かれる</span>';
+  if(x.cross_source_state === '食い違い') return '<span class="badge b-split">出典が食い違う</span>';
+  if(x.verification_state === '照合済み') return '<span class="badge b-ok">照合済み</span>';
+  return '<span class="badge b-none">出典との照合：まだ</span>';
+ }
+
+ function detail(x){
+  const defs = (x.field_definitions && x.field_definitions.length)
+   ? '<div class="defs">' + x.field_definitions.map(d =>
+       '<div class="def"><h4>' + esc(d.field) + '</h4><p>' + esc(d.definition) + '</p><div class="src">出典：' + esc(d.source) + '</div></div>'
+     ).join('') + '</div>'
+   : '';
+  const dayText = x.verified_date ? esc(x.verified_date) : 'まだ確かめていません';
+  const ownText = x.own_phrasing ? esc(x.own_phrasing) : '（まだ無し）';
+  const memoText = x.memo ? esc(x.memo) : '—';
+  return '<div class="det">'
+   + '<div class="head"><h3>' + esc(x.term) + '</h3><span class="en">' + esc(x.english) + '</span>' + badgeFor(x) + '</div>'
+   + defs
+   + '<dl>'
+   + '<dt>柱</dt><dd>' + esc(x.pillar) + '</dd>'
+   + '<dt>意味（一言で）</dt><dd>' + esc(x.meaning) + '</dd>'
+   + '<dt>自分なりの言い方</dt><dd>' + ownText + '</dd>'
+   + '<dt>メモ</dt><dd>' + memoText + '</dd>'
+   + '<dt>出典（本とページ）</dt><dd>' + esc(x.source) + '</dd>'
+   + '<dt>確かめた日・人</dt><dd>' + dayText + '</dd>'
+   + '</dl></div>';
+ }
+
+ function rowHTML(x, idx){
+  const cls = (OPEN === idx ? ' open' : '');
+  const own = x.own_phrasing ? '<div class="own">自分なりの言い方：' + esc(x.own_phrasing) + '</div>' : '';
+  const status = x.verification_state === '照合済み' ? '照合済み' : '出典との照合：まだ';
+  const main = '<div class="r' + cls + '" data-i="' + idx + '" tabindex="0" role="button" aria-expanded="' + (OPEN === idx ? 'true' : 'false') + '">'
+   + '<div><b>' + esc(x.term) + '</b><small>' + esc(x.english) + '</small></div>'
+   + '<div>' + esc(x.meaning) + own + '<small>' + esc(x.pillar) + '・' + esc(status) + '</small></div>'
+   + (OPEN === idx ? detail(x) : '')
+   + '</div>';
+  return main;
+ }
+
+ function draw(){
+  const q = $('q').value.trim();
+  const list = DATA.map((x, i) => [x, i]).filter(([x]) => (!PIL || x.pillar === PIL) && hit(x, q));
+  const head = PIL ? '<div class="empty">柱「' + esc(PIL) + '」の語 ' + list.length + ' 件　<a href="#" id="clr">柱を外す</a></div>' : '';
+  const cap = (q || PIL) ? 80 : 10;
+  const shown = list.slice(0, cap);
+  const openIsVisible = shown.some(([, i]) => i === OPEN);
+  if (OPEN != null && !openIsVisible) OPEN = null;
+  const body = shown.length
+   ? shown.map(([x, i]) => rowHTML(x, i)).join('')
+   : '<div class="empty">当てはまる語は見つかりませんでした。</div>';
+  const tail = (!q && !PIL && DATA.length > cap)
+   ? '<div class="empty">ほか ' + (DATA.length - cap) + ' 語。言葉を入れるか、下の柱を押してください。</div>'
+   : (list.length > cap ? '<div class="empty">ほか ' + (list.length - cap) + ' 件は言葉で絞り込めます。</div>' : '');
+  $('res').innerHTML = head + body + tail;
+  const clr = $('clr'); if(clr) clr.onclick = e => { e.preventDefault(); PIL = null; OPEN = null; draw(); };
+  $('res').querySelectorAll('.r').forEach(el => {
+   const i = Number(el.dataset.i);
+   const toggle = () => { OPEN = (OPEN === i ? null : i); draw(); };
+   el.addEventListener('click', toggle);
+   el.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  });
+ }
+
+ function drawPills(){
+  $('pills').innerHTML = P.map(([n, d]) =>
+   '<button class="pill" data-p="' + esc(n) + '"><span class="n">' + DATA.filter(x => x.pillar === n).length + '</span><h3>' + esc(n) + '</h3><p>' + esc(d) + '</p></button>'
+  ).join('');
+  document.querySelectorAll('.pill').forEach(b => b.onclick = () => {
+   PIL = b.dataset.p; OPEN = null; $('q').value = ''; draw();
+   document.getElementById('search').scrollIntoView({behavior:'smooth'});
+  });
+ }
+
+ function drawFigs(){
+  $('fN').textContent = DATA.length;
+  $('fOk').textContent = DATA.filter(x => x.verification_state === '照合済み').length;
+  $('fSplit').textContent = DATA.filter(x => x.cross_source_state === '分野で分かれる').length;
+  $('fOwn').textContent = DATA.filter(x => x.own_phrasing).length;
+ }
+
+ fetch('terms.json').then(r => r.json()).then(j => {
+  DATA = j.terms || [];
+  drawFigs(); drawPills(); draw();
+ }).catch(err => {
+  $('res').innerHTML = '<div class="empty">terms.json を読み込めませんでした（' + esc(err.message) + '）。</div>';
+ });
+
+ $('q').addEventListener('input', () => { OPEN = null; draw(); });
+ document.querySelectorAll('.modes button').forEach(b => b.onclick = () => {
+  MODE = b.dataset.m; OPEN = null;
+  document.querySelectorAll('.modes button').forEach(x => x.classList.toggle('on', x === b));
+  draw();
+ });
+})();
+</script>
+</body>
+</html>
