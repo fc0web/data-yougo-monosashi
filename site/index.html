@@ -67,6 +67,22 @@ a{color:var(--teal)}
 .b-split{background:var(--warnbg);color:var(--warn)}
 .b-none{background:var(--rule);color:var(--ink)}
 .b-ok{background:var(--teal);color:#fff}
+.sample{background:var(--tint);padding:34px 0;margin-top:20px}
+.sample h2{font-size:clamp(24px,3.4vw,32px)}
+.sample .lead2{color:var(--sub);margin:6px 0 18px;max-width:52em}
+.entry{background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:22px}
+.entry .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;border-bottom:1px solid var(--rule);padding-bottom:12px}
+.entry .head h3{font-size:30px}
+.entry .head .en{font-family:"Inter";color:var(--sub)}
+.entry .defs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+@media(max-width:760px){.entry .defs{grid-template-columns:minmax(0,1fr)}}
+.entry .def{border-left:3px solid var(--teal);padding:2px 0 2px 12px}
+.entry .def h4{margin:0;font-size:14px;color:var(--teal)}
+.entry .def p{margin:4px 0 6px}
+.entry .def .src{font-size:13px;color:var(--sub)}
+.entry .rows{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:8px 16px;font-size:15px;border-top:1px solid var(--rule);padding-top:12px;margin:0}
+.entry .rows dt{color:var(--sub)}.entry .rows dd{margin:0}
+@media(max-width:560px){.entry .rows{grid-template-columns:minmax(0,1fr)}.entry .rows dt{margin-top:6px}}
 .sec{padding:36px 0 8px}
 .sec h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:6px}
 .sec .lead2{color:var(--sub);margin:0 0 16px;max-width:52em}
@@ -121,6 +137,15 @@ a{color:var(--teal)}
    <div><span>柱</span><b>6</b></div>
    <p class="note">数字は <a href="terms.json">terms.json</a> から数えています。「照合済み 0」は、まだ一語も出典との照合をしていないという意味です。</p>
   </aside>
+ </div>
+</section>
+
+<section class="sample" id="split-example">
+ <div class="w">
+  <h2>一つの言葉に、正しい意味が三つある</h2>
+  <p class="lead2">定義は計算の答えと違い、一つに決まらないことがあります。この辞典は正しいか誤りかの二択にせず、どの分野の定義に照らして正しいかで記録します。</p>
+  <article class="entry" id="bias-entry" hidden></article>
+  <p class="note">この項目は <a href="terms.json">terms.json</a> の「バイアス」の行から描いています。三つの意味はまだ出典との照合をしていません。</p>
  </div>
 </section>
 
@@ -274,9 +299,33 @@ a{color:var(--teal)}
   $('fOwn').textContent = DATA.filter(x => x.own_phrasing).length;
  }
 
+ function drawSplitExample(){
+  const bias = DATA.find(x => x.term === 'バイアス');
+  const host = $('bias-entry');
+  if(!bias || !host) return;
+  if(!bias.field_definitions || !bias.field_definitions.length) return;
+  const defs = '<div class="defs">' + bias.field_definitions.map(d =>
+    '<div class="def"><h4>' + esc(d.field) + '</h4><p>' + esc(d.definition) + '</p><div class="src">出典：' + esc(d.source) + '</div></div>'
+  ).join('') + '</div>';
+  const ownText = bias.own_phrasing ? esc(bias.own_phrasing) : '（まだ無し）';
+  const memoText = bias.memo ? esc(bias.memo) : '—';
+  const dayText = bias.verified_date ? esc(bias.verified_date) : 'まだ確かめていません';
+  host.innerHTML =
+    '<div class="head"><h3>' + esc(bias.term) + '</h3><span class="en">' + esc(bias.english) + '</span>'
+    + '<span class="badge b-split">分野で定義が分かれる</span><span class="badge b-none">出典との照合：まだ</span></div>'
+    + defs
+    + '<dl class="rows">'
+    + '<dt>柱</dt><dd>' + esc(bias.pillar) + '</dd>'
+    + '<dt>取り違えの例</dt><dd>' + memoText + '</dd>'
+    + '<dt>自分なりの言い方</dt><dd>' + ownText + '</dd>'
+    + '<dt>確かめた日・人</dt><dd>' + dayText + '</dd>'
+    + '</dl>';
+  host.hidden = false;
+ }
+
  fetch('terms.json').then(r => r.json()).then(j => {
   DATA = j.terms || [];
-  drawFigs(); drawPills(); draw();
+  drawFigs(); drawPills(); draw(); drawSplitExample();
  }).catch(err => {
   $('res').innerHTML = '<div class="empty">terms.json を読み込めませんでした（' + esc(err.message) + '）。</div>';
  });
